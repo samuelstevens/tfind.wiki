@@ -25,8 +25,25 @@ Some individual tasks:
 
 * [ ] [Jake] Train a ReLU SAE on DINOv2/ImageNet-1K activations. This can be done right away because we know it works.
 * [ ] [Jake] Train a ReLU SAE on DINOv2/iNat21 activations. This can be done right away because we know it works. 
-* [ ] Create one or more datasets of butterflies. These can contain images from iNat21, ToL-10M or ToL-250M. 
+* [ ] [Sam] Create one or more datasets of butterflies *for training*. These can contain images from iNat21, ToL-10M or ToL-250M. 
 * [ ] Train a ReLU SAE on DINOv2/Butterfly activations. This depends on the previous bullet point.
 * [ ] [Sam] Get a list of butterfly mimic pairs, with and without diagnostic traits. We need Neil, Dan and/or Christopher for this.
-* [ ] [Sam] Formalize the trait discovery task as a computational problem. Describe it mathematically.
+* [ ] [Sam & Jake] Formalize the trait discovery task as a computational problem. Describe it mathematically.
 * [ ] Write a script to evaluate SAEs on the butterfly mimic pairs on the task of trait discovery.
+
+# 04/01/2025
+
+Jake and I met:
+
+We learned that 
+* H. melpomene vs erato is our biggest specimen image pair. 
+* H. melpomene vs elevatus is bounded by elevatus with 56 images.
+* We need other sources of data for evaluation. And they might not be specimen images. Rather, can we identify traits using species-labeled in-situ images?
+
+Discussion around computational framing:
+
+* What if the SAE discovers an "erato" feature?
+* Do we have to fine-tune on classification?
+* We want traits that are *well-describable*, and we want "erato"-specific traits that are not just the "entire erato". 
+* We have this notion of specificity that's important for a trait.
+* How do we convince CS/AI people that "two ecologists we're friends with thought this was cool and that's sufficient evaluation"?
