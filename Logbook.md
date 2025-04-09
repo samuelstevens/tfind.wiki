@@ -47,3 +47,30 @@ Discussion around computational framing:
 * We want traits that are *well-describable*, and we want "erato"-specific traits that are not just the "entire erato". 
 * We have this notion of specificity that's important for a trait.
 * How do we convince CS/AI people that "two ecologists we're friends with thought this was cool and that's sufficient evaluation"?
+
+# 04/09/2025
+
+Comimic Erato/Melpomene subspecies of interest:
+|H. Erato subspecies|Count|H. Melpomene subspecies|Count|Total|
+|-------------------|-----|-----------------------|-----|-----|
+|H. Erato lativita|1827|H. Melpomene malleti|898|2725|
+|H. Erato cybria|1030|H. Melpomene cythera|55|1085|
+|H. Erato notabilis|310|H. Melpomene plesseni|251|561|
+|H. Erato hydara|140|H. Melpomene melpomene|237|377|
+|H. Erato venus|208|H. Melpomene vulcanus|103|311|
+|H. Erato demophoon|221|H. Melpomene rosina|64|285|
+|H. Erato phyllis|194|H. Melpomene nanna|77|271|
+|H. Erato erato|33|H. Melpomene thelxiopeia|1|34|
+|H. Erato favorinus|0|H. Melpomene amaryllis|33|33|
+|H. Erato almafreda|3|H. Melpomene meriana|18|21|
+|H. Erato etylus|3|H. Melpomene ecuadorensis|14|17|
+|H. Erato emma|0|H. Melpomene algaope|2|2|
+|H. Erato microclea|0|H. Melpomene xenoclea|0|0|
+
+Todo:
+* [ ] Identify remaining comimic pairs (see H. melpomene vs H. elevatus)
+* [ ] Train SAE on activations of ImageNet (Jake)
+* [ ] Generate iNat activations
+* [ ] Train SAE on iNat activations
+* [ ] Generate butterfly activations (Jake)
+* [ ] Train SAE on butterfly activations (Jake)
