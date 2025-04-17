@@ -74,3 +74,60 @@ Todo:
 * [ ] Train SAE on iNat activations
 * [ ] Generate butterfly activations (Jake)
 * [ ] Train SAE on butterfly activations (Jake)
+
+# 04/17/2025
+
+**Trait‑Discovery Report—Key Takeaways** (Mr Gippity)
+
+### 1. Terminology  
+- **Granularity**: how narrowly an interpretability map localizes signal.  
+- **Two trait‑agnostic metrics**  
+  - **Entropy** (H): pixelwise Shannon entropy of the normalized heat‑map. ↓H ⇒ narrower, more specific.  
+  - **Spatial autocorrelation** (Moran’s I or similar): measures local coherence. ↑I ⇒ structured (edges, stripes, ordered dots).
+
+
+### 2. Why Entropy+Autocorrelation?  
+| Scenario                               | Entropy | Autocorr. | Interpretation                    |  
+|----------------------------------------|---------|-----------|-----------------------------------|  
+| Tight, structured feature (edge, dot)  | Low     | High      | High‑quality granular trait       |  
+| Tight, random blob                     | Low     | Low       | Localized noise / artifact        |  
+| Large, structured pattern (broad band) | High    | High      | Coarse but meaningful             |  
+| Diffuse noise                          | High    | Low       | Worst case                        |
+
+Together they:  
+1. **Remain label‑free** (trait discovery friendly).  
+2. Penalize both random noise and overly diffuse heat‑maps.
+
+### 3. Known Weaknesses  
+- **Label dependence via prediction**: If “quality” = predictive power, the system chases any correlates (e.g., lighting, camera artifacts).  
+- **Resolution / scale sensitivity**: H and I change with image size & preprocessing.  
+- **Trait interactions ignored**: metrics score single heat‑maps; biology often uses combinations.  
+- **Missing causal grounding**: high score ≠ causally relevant trait.  
+- **Dynamic traits**: age/seasonal changes can lower scores even when biologically critical.  
+- **Human‑interpretability gap**: high‑ranked traits may be hard to explain biologically.
+
+
+### 4. Trade‑off Insight  
+- Coarse traits usually drive **species/sex prediction**; fine traits differentiate **individuals / cryptic species**.  
+- Over‑focusing on granularity can hurt broad‑class accuracy; ignoring it misses subtle discoveries. A hierarchical blend is ideal.
+
+
+
+### 5. Critique of “Weighted‑Sum” Framework  
+> Score = α · PredictivePower + β · (–Entropy) + γ · Autocorr.
+
+Fundamental risks  
+1. **Confirmation bias**: optimizes for known labels, suppressing novel unlabeled traits.  
+2. **Artifact capture**: camera/system quirks can score high.  
+3. **No guarantee of biological meaning**: high score may still be irrelevant.  
+
+**Bottom line:** useful as a *filter*, not as sole arbiter of trait quality.
+
+### 6. Practical Recommendations  
+1. **Keep H & I as quick, universal filters.**  
+2. **Add unsupervised diversity objective** (e.g., novelty search) to escape label bias.  
+3. **Periodically benchmark against expert‑annotated traits** to calibrate weights.  
+4. **Inspect high‑scoring heat‑maps manually/with LLM‑judge** on a small batch to sanity‑check biological plausibility.  
+5. **Store multi‑scale versions** of heat‑maps to reduce resolution sensitivity.
+
+> Use the entropy + autocorrelation duo for fast triage, but pair it with unsupervised exploration and intermittent expert validation to ensure genuinely new, biologically meaningful trait discovery.
