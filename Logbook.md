@@ -141,3 +141,115 @@ Quick notes from reading Matryoshka SAE paper:
 
 Plus, a general note:
 - Now that we have more time, we should consider expanding our experiments, both within butterflies and to other datasets. Within butterflies, we may want to consider an even more restricted experiment just focusing on the two most common co-mimic subspecies in the Cambridge dataset. Outside of butterflies, we could consider looking into some other sources of data that have diagnostic traits, like birds. 
+
+# 05/20/2025
+
+We likely want a test set of some kind to compare different baselines. I think CUB-200-2011 will be the de-facto recommendation from reviewers, but I think this applies equally well to any image-level trait dataset.
+
+We want to measure how precise different methods are at identifying a trait and how well traits are recovered, with some minimum threshold on precision, for different methods. 
+
+CUB-200-2011 has 6K images in the test set, each annotated with 312 different binary traits, like "has blue feathers" or "has red eyes". We want to find an SAE feature for each trait. We also should compare some baselines like 
+
+1. Dot product with random activations (random directions in the embedding space)
+2. Dot product with principal components (PCA) of the activation training data.
+3. Dot product with k-means centroids, fit on the activation training data.
+4. Linear probes trained specifically for binary classification on the activations. This should represent an upper bound on precision.
+
+For each trait and each potential feature (vector), we can pick out the best feature by measuring precision@k (different k to k-means) by taking the top-k images as ranked by the feature and measuring how many actually contain the trait, using the trait labels. Let me make this concrete.
+
+Broadly, we want to get a matrix `scores` of scores $\in \mathbb{R}^{n \times d}$ where $n$ is the 6K images in CUB-200-2011 and $d$ is the number of candidate features in a method (24K for SAE, maybe only 2048 for PCA). 
+
+Once we do, we can take the top `k` images for a given feature `f` with `np.argsort(scores[:, f])[-k:]`. Then we can see, for given trait `t`, how many of those images actually have the trait `t`. That's precision@k for trait `t` and feature `f`. 
+
+* Mean precision@k: What is the mean precision@k across all traits for each method? 
+* Aggregate recall: How many traits have at least one feature with precision@k > 0.8 for each method? 
+
+Some pseudocode below.
+
+```py
+# D = ViT residual dimension
+# S = Sparse dimension
+# N = Number of images in dataset.
+# P = Number of patches per image.
+import numpy as np
+from sklearn.decomposition import PCA
+from sklearn.cluster import KMeans
+
+import saev
+
+vit_dataset = saev.activations.Dataset(...)
+
+# SAE
+sae = saev.nn.load(...)
+
+# PCA baseline 
+pca = PCA(n_components=2048).fit(vit_dataset)
+
+# k-Means baseline
+kmeans = KMeans(n_clusters=2048).fit(all_patches)
+
+# Entry:
+# 
+#    scores[i,j] = a_{u,j}(x_i)
+#
+# is the scalar ``activation strength'' of direction u_j on image x_i.
+sae_scores = []  
+pca_scores = []
+km_scores = []
+
+for vit_acts_PD in dataset:
+    sae_scores.append(einops.reduce(
+        sae.encode(vit_acts_PD), 
+        "patches d_sae -> d_sae", 
+        reduction="max"
+    ))
+    # Might have to L2 normalize these vectors (both PCA and KMeans)
+    pca_scores.append(einops.reduce(
+        einops.einsum(
+            vit_acts_PD, 
+            pca.components_, 
+            "patches dim, k dim -> patches k"
+        ), 
+        "patches k -> k", 
+        reduction="max"
+    ))
+    km_scores.append(einops.reduce(
+        einops.einsum(
+            vit_acts_PD, 
+            kmeans.centroids_, 
+            "patches dim, k dim -> patches k"
+        ), 
+        "patches k -> k", 
+        reduction="max"
+    ))
+    
+
+sae_scores_NS = np.stack(sae_scores, axis=0)
+pca_scores_NS = np.stack(pca_scores, axis=0)
+km_scores_NS = np.stack(km_scores, axis=0)
+
+
+def evaluate(
+    scores: Float[np.ndarray, "N M"],
+    y_true: Int[np.ndarray, " N"],
+    k: int = 100,
+) -> tuple[float, int]:
+    """Calculate the feature with the best precision@k for a given trait.
+    
+    Args:
+        scores: A ranking table; each feature (M) assigns a scalar value to each image (N). 
+        y_true: 0/1 labels for a given trait (attribute) for all images.
+    """
+    N, M = scores.shape
+
+    best_prec, best_j = 0.0, None
+    for j in range(M):
+        topk = np.argsort(scores[:, j])[-k:]
+        prec = y_true[topk].mean()
+        if prec > best_prec:
+            best_prec, best_j = prec, j
+    
+    return best_prec, best_j
+
+# Measure precision for each attribute in CUB-200-2011 using evaluate().
+```
