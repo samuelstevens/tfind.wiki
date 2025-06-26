@@ -320,9 +320,14 @@ The raw results are below, along with a graph visualization.
 |         8192 |     256 | 0.841481 | 0.602946 | 0.926301 |
 |         8192 |    1024 | 0.864679 | 0.605401 | 0.934542 |
 
-![image](https://github.com/user-attachments/assets/3be5823f-d6c2-45ff-8737-f5436b2fef1c)
+![graph](https://github.com/user-attachments/assets/b5110dee-a3a5-44e0-899e-3128be8ca744)
 
-![image](https://github.com/user-attachments/assets/4a2a5e1f-295d-4ce4-93b3-aaf4c4d75136)
+Here is a visual of the above table.
+
+![graph with std](https://github.com/user-attachments/assets/c45e427a-716a-43a5-9a1e-192f8edd76c3)
+
+Here is the same chart with 1 stddev error bars (stddev over all 312 traits). 
+The stddev is all over; we could do bootstrapped confidence intervals.
 
 Overall I would say that neither hypothesis #1 nor #2 are true, and that either:
 
