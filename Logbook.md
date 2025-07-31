@@ -382,3 +382,13 @@ Here is the graph:
 
 ![updated graph](https://github.com/user-attachments/assets/0ee6148b-cc31-4d9a-a5ac-dd232e858fbd)
 
+# 07/31/2025
+
+Trained some SAEs, baby.
+
+![Pareto tradeoff of MSE and L0](https://github.com/user-attachments/assets/ff0d2998-a898-436b-98b0-5c929ad9819a)
+
+This is all iNat21 train_mini, only considering the best point. Some trends:
+
+- SigLIP 2 is easier than DINOv2.
+- Earlier layers are easier than later layers.
