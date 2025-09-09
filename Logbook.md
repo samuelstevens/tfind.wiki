@@ -399,23 +399,31 @@ This is all iNat21 train_mini, only considering the best point. Some trends:
 I'm looking at butterflies! Here are some qualitative examples of trends that I've noticed.
 
 ![Latent 1281 of q49kbi2i](https://github.com/user-attachments/assets/c854b4bb-e0c4-499e-9575-0033950922a7)
-> Latent 1281 of q49kbi2i (Layer 13 of DINOv3 on Jiggins data)
+> Latent 1281 of q49kbi2i (Layer 14/24 of DINOv3 on Jiggins data)
 
 Latent 1281 is the highest F1 on *Heliconius erato ssp. cyrbia* with f1=0.86, prec=0.98 and recall=0.76. And the trait looks pretty good!
 
 Unfortunately, this is not always the case.
 
 ![Latent 10996 of g49kbj2j](https://github.com/user-attachments/assets/e22b490d-ec41-4fa4-b974-7969823b2138)
-> Latent 10996 of q49kbi2i (Layer 13 of DINOv3 on Jiggins data)
+> Latent 10996 of q49kbi2i (Layer 14/24 of DINOv3 on Jiggins data)
 
 Latent 10996 is the highest F1 on *Heliconius erato ssp. venus*, with f1=0.718, prec=0.699, recall=0.738. But the trait is clearly spurious!
 
 ![Latent 13578 of g49kbj2j](https://github.com/user-attachments/assets/94f6bb5f-e5f5-42e2-9218-0cad37297877)
-> Latent 13578 of g49kbj2j (Layer 13 of DINOv3 on Jiggins data)
+> Latent 13578 of g49kbj2j (Layer 14/24 of DINOv3 on Jiggins data)
 
 Latent 13578 is the highest F1 on *Heliconius melpomene ssp. meriana*, with f1=0.864, prec=0.941, recall=0.800. This trait is also clearly spurious!
 
 ![Latent 10244 of g49kbj2j](https://github.com/user-attachments/assets/39f30245-bbb8-4788-8386-17cc68c7ce92)
-> Latent 10244 of g49kbj2j (Layer 13 of DINOv3 on Jiggins data)
+> Latent 10244 of g49kbj2j (Layer 14/24 of DINOv3 on Jiggins data)
 
 Latent 13578 is the highest F1 on *Heliconius erato ssp. notabilis*, with f1=0.665, prec=0.506, recall=0.966. This trait looks good, but is low-precision.
+
+Some of these trends continue with higher layers (22):
+![Latent 14763 of vde7lady](https://github.com/user-attachments/assets/77aa76b1-6cd6-4d58-baad-fd8966961be6)
+> Latent 14763 of vde7lady (Layer 22/24 of DINOv3 on Jiggins data)
+
+Latent 14763 is the highest F1 on *Heliconius erato ssp. cyrbia* with f1=0.844, prec=0.962, recall=0.753. This trait looks good! But we need an expert now I think.
+
+
