@@ -410,4 +410,12 @@ Unfortunately, this is not always the case.
 
 Latent 10996 is the highest F1 on *Heliconius erato ssp. venus*, with f1=0.718, prec=0.699, recall=0.738. But the trait is clearly spurious!
 
+![Latent 13578 of g49kbj2j](https://github.com/user-attachments/assets/94f6bb5f-e5f5-42e2-9218-0cad37297877)
+> Latent 13578 of g49kbj2j (Layer 13 of DINOv3 on Jiggins data)
 
+Latent 13578 is the highest F1 on *Heliconius melpomene ssp. meriana*, with f1=0.864, prec=0.941, recall=0.800. This trait is also clearly spurious!
+
+![Latent 10244 of g49kbj2j](https://github.com/user-attachments/assets/39f30245-bbb8-4788-8386-17cc68c7ce92)
+> Latent 10244 of g49kbj2j (Layer 13 of DINOv3 on Jiggins data)
+
+Latent 13578 is the highest F1 on *Heliconius erato ssp. notabilis*, with f1=0.665, prec=0.506, recall=0.966. This trait looks good, but is low-precision.
